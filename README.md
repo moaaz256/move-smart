@@ -1,86 +1,43 @@
-# Move Smart — GTFS Data Warehouse on Snowflake
+# Move Smart
 
-Move Smart is a data engineering project that builds an analytical data warehouse from **GTFS (General Transit Feed Specification)** public transportation data.
+Move Smart is a data engineering project using public transportation data in the **GTFS (General Transit Feed Specification)** format.
 
-The project uses **Snowflake** and the **Medallion Architecture** to organize raw transit data into Bronze, Silver, and Gold layers.
+The repository is organized by technology and project component. The current implementation is focused on Snowflake.
 
-> **Project status:** In progress. This repository documents the project structure and implementation as the pipeline is developed.
-
-## Project goals
-
-- Ingest GTFS text files into Snowflake.
-- Preserve source data in a raw Bronze layer.
-- Clean, standardize, and validate data in the Silver layer.
-- Prepare analytical models in the Gold layer.
-- Document the architecture, transformations, and data quality checks.
-
-## Architecture
-
-```text
-GTFS source files (.txt)
-        |
-        v
-  Snowflake Stage
-        |
-        v
-   BRONZE layer
- (raw source tables)
-        |
-        v
-   SILVER layer
-(cleaned and typed data)
-        |
-        v
-    GOLD layer
-(analytics-ready models)
-```
-
-See [architecture documentation](docs/architecture.md) for details.
-
-## Repository structure
+## Project structure
 
 ```text
 move-smart/
 ├── README.md
 ├── .gitignore
-├── docs/
-├── data/
-├── sql/
-│   ├── 00_setup/
-│   ├── 01_bronze/
-│   ├── 02_silver/
-│   ├── 03_gold/
-│   └── 04_quality_checks/
-├── analysis/
-└── reports/
+└── Snowflake/
+    ├── README.md
+    ├── docs/
+    ├── data/
+    ├── sql/
+    │   ├── 00_setup/
+    │   ├── 01_bronze/
+    │   ├── 02_silver/
+    │   ├── 03_gold/
+    │   └── 04_quality_checks/
+    ├── analysis/
+    └── reports/
 ```
 
-## Technology stack
+## Snowflake project
 
-- **Snowflake** — cloud data platform and warehouse.
-- **SQL** — table creation, loading, transformations, and data checks.
-- **GTFS** — source data format for public transportation information.
-- **Medallion Architecture** — Bronze, Silver, and Gold data organization.
+All Snowflake-specific documentation, data guidance, SQL scripts, analysis, and reports are stored in [Snowflake/](Snowflake/).
 
-## Getting started
+Start here:
+- [Snowflake project guide](Snowflake/README.md)
+- [Project overview](Snowflake/docs/project_overview.md)
+- [Architecture](Snowflake/docs/architecture.md)
+- [SQL implementation guide](Snowflake/sql/README.md)
 
-1. Review the [project overview](docs/project_overview.md).
-2. Read the [architecture](docs/architecture.md).
-3. Review the [data dictionary](docs/data_dictionary.md).
-4. Start with the SQL setup scripts and Bronze ingestion documentation.
-5. Keep credentials and local data files out of Git.
+## Project status
 
-## Important notes
+The project is in progress. The repository documents the intended workflow; individual layers should be considered complete only after their implementation and validation.
 
-- Do not commit Snowflake passwords, private keys, or account credentials.
-- Keep original GTFS source files in the local `data/` directory; the files are ignored by Git where applicable.
-- Confirm each feed's actual columns and GTFS version before writing transformations.
-- Record load results and investigate rejected rows instead of assuming every file loaded successfully.
+## Security
 
-## Project documentation
-
-- [Project overview](docs/project_overview.md)
-- [Architecture](docs/architecture.md)
-- [Data dictionary](docs/data_dictionary.md)
-- [Data folder guide](data/README.md)
-- [SQL implementation guide](sql/README.md)
+Do not commit passwords, access tokens, private keys, or other credentials. Keep local source data out of Git unless redistribution is explicitly permitted.
