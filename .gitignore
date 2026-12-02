@@ -1,18 +1,54 @@
+
+# =====================================
 # Data files
+# =====================================
 *.csv
 *.zip
 
+# Local data folders
+data/raw/
+data/processed/
+
+# =====================================
 # Credentials and secrets
+# =====================================
 .env
+.env.*
+!.env.example
+
 *.pem
 *.key
+profiles.yml
+**/profiles.yml
 
+# =====================================
+# dbt generated files
+# =====================================
+target/
+dbt_packages/
+logs/
+*.log
+
+# =====================================
 # Python
+# =====================================
 __pycache__/
+*.py[cod]
 .ipynb_checkpoints/
+
 venv/
 .venv/
+dbt-env/
 
+# =====================================
 # Editors
+# =====================================
 .vscode/
 .idea/
+
+# =====================================
+# Operating system
+# =====================================
+.DS_Store
+Thumbs.db
+desktop.ini
