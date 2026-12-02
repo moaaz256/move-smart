@@ -1,0 +1,16 @@
+version: 2
+sources:
+  - name: gtfs_bronze
+    database: GTFS_DWH
+    schema: BRONZE
+    tables:
+      - name: AGENCY
+      - name: CALENDAR
+      - name: FEED_INFO
+      - name: ROUTES
+      - name: SHAPES
+      - name: STOP_TIMES
+      - name: STOPS
+      - name: TRANSLATIONS
+      - name: TRIPS
+      - name: FREQUENCIES
