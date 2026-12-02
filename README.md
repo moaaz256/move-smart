@@ -1,43 +1,61 @@
 # Move Smart
 
-Move Smart is a data engineering project using public transportation data in the **GTFS (General Transit Feed Specification)** format.
+Move Smart is an end-to-end data engineering project built around public transportation data in the GTFS (General Transit Feed Specification) format.
 
-The repository is organized by technology and project component. The current implementation is focused on Snowflake.
+The project uses a Snowflake data warehouse, dbt transformations, Apache Airflow orchestration, and Power BI analytics.
 
-## Project structure
+## Architecture
 
-```text
-move-smart/
-├── README.md
-├── .gitignore
-└── Snowflake/
+    GTFS source files
+          |
+          v
+    Snowflake BRONZE
+          |
+          v
+    dbt SILVER -> dbt GOLD
+          |
+          v
+    Power BI dashboards
+
+Apache Airflow orchestrates Snowflake ingestion and dbt execution.
+
+## Technology stack
+
+| Tool | Role |
+|---|---|
+| Snowflake | Data warehouse and raw Bronze layer |
+| dbt | Data cleaning, transformations, tests, Silver/Gold models |
+| Apache Airflow | Scheduling, orchestration, dependencies, retries, monitoring |
+| Power BI | Dashboards and business analytics |
+| SQL / Python | Data processing and workflow code |
+| GTFS | Public transportation source format |
+
+## Repository structure
+
+    move-smart/
     ├── README.md
-    ├── docs/
-    ├── data/
-    ├── sql/
-    │   ├── 00_setup/
-    │   ├── 01_bronze/
-    │   ├── 02_silver/
-    │   ├── 03_gold/
-    │   └── 04_quality_checks/
-    ├── analysis/
-    └── reports/
-```
+    ├── docs/                  # Project overview, architecture, data dictionary
+    ├── data/                  # GTFS source files
+    ├── snowflake/             # Snowflake setup and Bronze SQL
+    ├── dbt/gtfs_dwh/          # dbt models, tests, and project config
+    ├── airflow/               # Airflow DAGs, config guidance, dependencies
+    └── powerbi/               # Reports, screenshots, KPI documentation
 
-## Snowflake project
+## Quick navigation
+- [Project overview](docs/project_overview.md)
+- [Architecture](docs/architecture.md)
+- [Data dictionary](docs/data_dictionary.md)
+- [Snowflake implementation](snowflake/README.md)
+- [dbt project](dbt/gtfs_dwh/README.md)
+- [Airflow orchestration](airflow/README.md)
+- [Power BI layer](powerbi/README.md)
+- [Warehouse schema PDF](MoveSmart_Data_Warehouse_Schema.pdf)
 
-All Snowflake-specific documentation, data guidance, SQL scripts, analysis, and reports are stored in [Snowflake/](Snowflake/).
+## Current implementation status
 
-Start here:
-- [Snowflake project guide](Snowflake/README.md)
-- [Project overview](Snowflake/docs/project_overview.md)
-- [Architecture](Snowflake/docs/architecture.md)
-- [SQL implementation guide](Snowflake/sql/README.md)
+The repository includes Snowflake setup and Bronze ingestion scripts, an initial dbt staging model and source configuration, and an Airflow DAG scaffold. Silver/Gold models, full data quality coverage, automated stage upload, and Power BI reports remain work in progress until implemented and validated.
 
-## Project status
-
-The project is in progress. The repository documents the intended workflow; individual layers should be considered complete only after their implementation and validation.
-
-## Security
-
-Do not commit passwords, access tokens, private keys, or other credentials. Keep local source data out of Git unless redistribution is explicitly permitted.
+## Security and data handling
+- Never commit passwords, tokens, private keys, populated profiles.yml, or Airflow connection secrets.
+- Check the GTFS feed redistribution terms before sharing source data.
+- Keep generated dbt artifacts and local environment files out of version control.
