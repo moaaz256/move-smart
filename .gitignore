@@ -1,54 +1,41 @@
-
-# =====================================
-# Data files
-# =====================================
-*.csv
-*.zip
-
-# Local data folders
-data/raw/
-data/processed/
-
-# =====================================
-# Credentials and secrets
-# =====================================
+# Secrets and local configuration
 .env
 .env.*
 !.env.example
-
 *.pem
 *.key
 profiles.yml
 **/profiles.yml
+airflow.cfg
+webserver_config.py
 
-# =====================================
+# Data exports and archives (tracked GTFS source files remain committed)
+*.csv
+*.zip
+data/raw/
+data/processed/
+
 # dbt generated files
-# =====================================
 target/
 dbt_packages/
 logs/
 *.log
 
-# =====================================
 # Python
-# =====================================
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
-
 venv/
 .venv/
 dbt-env/
 
-# =====================================
-# Editors
-# =====================================
+# Airflow generated files
+airflow/logs/
+airflow/plugins/__pycache__/
+
+# Editors and operating system
 .vscode/
 .idea/
-
-# =====================================
-# Operating system
-# =====================================
 .DS_Store
 Thumbs.db
 desktop.ini
