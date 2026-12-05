@@ -39,3 +39,7 @@ airflow/plugins/__pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Local dbt configuration
+**/.user.yml
+airflow/config/dbt/
