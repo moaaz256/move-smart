@@ -1,0 +1,29 @@
+▶ Log message source details▶ Pre Execute
+[2026-12-05 20:06:31] INFO - Tmp dir root location: /tmp
+[2026-12-05 20:06:31] INFO - Running command: ['/usr/python/bin/bash', '-c', '/home/airflow/dbt-venv/bin/dbt build --project-dir /opt/move-smart/dbt/gtfs_dwh --profiles-dir /opt/airflow/config/dbt --select path:models/marts']
+[2026-12-05 20:06:31] INFO - Output:
+[2026-12-05 20:06:34] INFO - 18:06:34  Running with dbt=1.13.0-b1
+[2026-12-05 20:06:34] INFO - 18:06:34  Registered adapter: snowflake=1.12.6
+[2026-12-05 20:06:35] INFO - 18:06:35  [WARNING]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+[2026-12-05 20:06:35] INFO - There are 1 unused configuration paths:
+[2026-12-05 20:06:35] INFO - - models.gtfs_dwh.intermediate
+[2026-12-05 20:06:36] INFO - 18:06:36  Found 17 models, 75 data tests, 10 sources, 568 macros
+[2026-12-05 20:06:36] INFO - 18:06:36
+[2026-12-05 20:06:36] INFO - 18:06:36  Concurrency: 4 threads (target='dev')
+[2026-12-05 20:06:36] INFO - 18:06:36
+[2026-12-05 20:06:37] INFO - 18:06:37  4 of 35 START sql table model SILVER.fact_stop_times ........................... [RUN]
+[2026-12-05 20:06:37] INFO - 18:06:37  3 of 35 START sql table model SILVER.dim_trips ................................. [RUN]
+[2026-12-05 20:06:37] INFO - 18:06:37  1 of 35 START sql table model SILVER.dim_routes ................................ [RUN]
+[2026-12-05 20:06:37] INFO - 18:06:37  2 of 35 START sql table model SILVER.dim_stops ................................. [RUN]
+[2026-12-05 20:06:38] INFO - 18:06:38  1 of 35 OK created sql table model SILVER.dim_routes ........................... [SUCCESS 1011 in 0.95s]
+[2026-12-05 20:06:38] INFO - 18:06:38  5 of 35 START test not_null_dim_routes_route_id ................................ [RUN]
+[2026-12-05 20:06:38] INFO - 18:06:38  5 of 35 PASS not_null_dim_routes_route_id ...................................... [PASS in 0.30s]
+[2026-12-05 20:06:38] INFO - 18:06:38  6 of 35 START test unique_dim_routes_route_id .................................. [RUN]
+[2026-12-05 20:06:39] INFO - 18:06:39  6 of 35 PASS unique_dim_routes_route_id ........................................ [PASS in 0.22s]
+[2026-12-05 20:06:39] INFO - 18:06:39  2 of 35 OK created sql table model SILVER.dim_stops ............................ [SUCCESS 2997 in 2.21s]
+[2026-12-05 20:06:39] INFO - 18:06:39  7 of 35 START test not_null_dim_stops_stop_id .................................. [RUN]
+[2026-12-05 20:06:39] INFO - 18:06:39  8 of 35 START test not_null_dim_stops_stop_name ................................ [RUN]
+[2026-12-05 20:06:39] INFO - 18:06:39  3 of 35 OK created sql table model SILVER.dim_trips ............................ [SUCCESS 1784 in 2.26s]
+[2026-12-05 20:06:39] INFO - 18:06:39  4 of 35 OK created sql table model SILVER.fact_stop_times ...................... [SUCCESS 44743 in 2.27s]
+[2026-12-05 20:06:39] INFO - 18:06:39  9 of 35 START test unique_dim_stops_stop_id .................................... [RUN]
+[2026-12-05 20:06:39] INFO - 18:06:39  10 of 35 START test not_null_dim_trips_route_id ................................ [RUN]
