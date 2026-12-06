@@ -1,3 +1,4 @@
+
 version: 2
 
 models:
@@ -15,6 +16,7 @@ models:
         data_tests: [not_null]
       - name: unique_stops_served
         data_tests: [not_null]
+
   - name: gold_stop_analytics
     columns:
       - name: stop_id
@@ -29,6 +31,7 @@ models:
         data_tests: [not_null]
       - name: total_stop_time_records
         data_tests: [not_null]
+
   - name: gold_trip_analytics
     columns:
       - name: trip_id
@@ -41,3 +44,10 @@ models:
                 field: trip_id
       - name: total_stops
         data_tests: [not_null]
+
+  - name: gold_dim_date
+    columns:
+      - name: full_date
+        data_tests:
+          - not_null
+          - unique
