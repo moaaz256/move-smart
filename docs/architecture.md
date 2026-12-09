@@ -1,58 +1,62 @@
 # Move Smart — Architecture
 
-## End-to-end flow
-    GTFS source files
-           |
-           v
-    Snowflake BRONZE (raw tables)
-           |
-           v
-    dbt SILVER (cleaned and standardized)
-           |
-           v
-    dbt GOLD (analytics-ready models)
-           |
-           v
-    Power BI reports and dashboards
+## End-to-end data flow
 
-Apache Airflow orchestrates Snowflake setup/load followed by dbt build.
+```mermaid
+flowchart TD
+    A["GTFS Source Files"] --> B["Snowflake BRONZE"]
+    B --> C["dbt SILVER"]
+    C --> D["dbt GOLD"]
+    D --> E["Power BI"]
+    F["Apache Airflow"] -.-> B
+    F -.-> C
+    F -.-> D
+```
+
+Airflow coordinates the Snowflake validation and dbt execution sequence. Power BI consumes the analytical models in the Gold layer.
 
 ## Component responsibilities
+
 ### Snowflake
-- Hosts GTFS_DWH and BRONZE, SILVER, and GOLD schemas.
-- Stores raw GTFS records in Bronze and provides the warehouse, file format, and stage.
+- Hosts the `GTFS_DWH` database and the `BRONZE`, `SILVER`, and `GOLD` schemas.
+- Provides the warehouse, file format, and stage used by the ingestion process.
+- Stores raw GTFS records in Bronze.
 
 ### dbt
-- Defines Bronze sources.
-- Builds staging models and applies cleaning and standardization.
-- Organizes transformations into staging, intermediate, and marts.
-- Runs model and data quality tests.
-- Owns SQL transformations for Silver and Gold; these are not duplicated as standalone Snowflake scripts.
+- Declares the Snowflake Bronze tables as sources.
+- Builds staging models for cleaning and standardization.
+- Builds analytical dimensions, fact tables, and Gold analytics models.
+- Runs data quality tests and manages model dependencies.
+- Uses Silver and Gold as the transformation output layers.
 
 ### Apache Airflow
-- Defines task dependencies and execution order.
-- Runs Snowflake SQL scripts and the dbt build command.
-- Provides scheduling, retries, and task-level monitoring.
-- Requires configured Airflow connections and a working dbt runtime.
-- The initial DAG expects source files to have already been uploaded to the Snowflake stage. Stage upload automation can be added later.
+- Checks the Snowflake connection.
+- Validates the presence and non-empty state of required Bronze tables.
+- Runs dbt staging and mart builds in dependency order.
+- Exposes task-level execution status and logs.
+
+The DAG expects the GTFS source files to have been uploaded to the Snowflake stage and loaded into Bronze before dbt runs. Configure the Airflow Snowflake connection and dbt profile outside the repository.
 
 ### Power BI
-Connects to validated Gold models and presents agreed KPIs and transit-network analysis. Reports, screenshots, and KPI documentation live under powerbi/.
+Connects to the validated Gold models and presents route, stop, trip, service frequency, and network analysis. Selected report screenshots are stored under `powerbi/screenshots/`.
 
 ## Medallion layers
+
 | Layer | Purpose | Main implementation |
 |---|---|---|
 | Bronze | Preserve raw source records | Snowflake SQL |
-| Silver | Clean, type, standardize, validate | dbt staging/intermediate |
-| Gold | Analytics-ready facts and dimensions | dbt marts |
+| Silver | Clean, type, standardize, and validate source data | dbt staging models |
+| Gold | Provide analytics-ready facts, dimensions, and aggregated models | dbt marts |
+| BI | Present business-facing insights | Power BI |
 
-## Operational prerequisites
-1. Create or verify the Snowflake warehouse, database, schemas, file format, and stage.
-2. Upload GTFS files to the stage referenced by the SQL scripts.
-3. Ensure Bronze tables exist and load the source files.
-4. Configure the dbt Snowflake profile without committing credentials.
-5. Configure the Airflow Snowflake connection and install required providers.
-6. Run the DAG and verify tasks, dbt tests, and Gold outputs.
-7. Connect Power BI to validated Gold models.
+## Execution prerequisites
+
+1. Create the Snowflake warehouse, database, schemas, file format, and stage.
+2. Upload the required GTFS files to the configured stage.
+3. Create and load the Bronze tables.
+4. Configure dbt connectivity using a local profile or dbt Cloud.
+5. Configure the Airflow `snowflake_default` connection and dbt runtime.
+6. Trigger the DAG and review task logs and dbt test results.
+7. Connect Power BI to the Gold models.
 
 GTFS optional files must not be assumed to exist. GTFS time values may exceed 24:00:00, and identifiers should generally remain strings unless documented otherwise.
