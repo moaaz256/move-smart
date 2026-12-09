@@ -1,25 +1,39 @@
 # Move Smart — Project Overview
 
-Move Smart is an end-to-end data engineering project that transforms public transportation data in the GTFS (General Transit Feed Specification) format into analytics-ready datasets and Power BI reports.
+Move Smart is an end-to-end Data Engineering project that transforms public transportation data in the GTFS (General Transit Feed Specification) format into analytics-ready warehouse models and Power BI dashboards.
 
-## Objectives
-1. Ingest GTFS source files into Snowflake Bronze.
-2. Clean and standardize data with dbt.
-3. Build Silver and Gold models using Medallion Architecture.
-4. Add data quality tests and documentation.
-5. Orchestrate execution, dependencies, retries, and scheduling with Apache Airflow.
-6. Build Power BI dashboards on validated Gold models.
+## Project goals
+
+1. Load GTFS source files into Snowflake Bronze.
+2. Clean and standardize source records with dbt.
+3. Build Silver and Gold models following Medallion Architecture.
+4. Apply data quality tests to key fields and relationships.
+5. Orchestrate the workflow with Apache Airflow.
+6. Present transit-network and service analytics in Power BI.
 
 ## Technology stack
+
 | Technology | Responsibility |
 |---|---|
-| Snowflake | Cloud data warehouse and Bronze storage |
-| dbt | SQL transformations, Silver/Gold models, tests, documentation |
-| Apache Airflow | Workflow orchestration, scheduling, dependencies, monitoring |
-| Power BI | Business intelligence reports and dashboards |
-| SQL / Python | Data definition, transformations, orchestration code |
+| Snowflake | Cloud data warehouse, Bronze storage, staging area, and SQL ingestion |
+| dbt | SQL transformations, Silver/Gold models, data tests, and documentation |
+| Apache Airflow | Workflow orchestration, task dependencies, scheduling, and monitoring |
+| Power BI | Interactive reports and dashboards |
+| SQL / Python | Data definition, transformations, and orchestration logic |
 | GTFS | Public transportation source data format |
 
-The repository contains initial Snowflake setup and Bronze SQL, a dbt starter project, and an Airflow DAG scaffold. Treat a component as implemented only after its code has been executed and validated.
+## Main deliverables
 
-GTFS source files are kept in data/. Confirm redistribution rights before sharing feed data. Never commit passwords, private keys, Airflow connection secrets, or local dbt profiles.
+- Snowflake environment and Bronze ingestion scripts.
+- dbt source definitions, staging models, dimensional models, fact model, Gold analytics models, and data tests.
+- Airflow DAG and Docker-based local environment.
+- Power BI dashboard screenshots.
+- Architecture, data dictionary, and warehouse schema documentation.
+
+See the root [README](../README.md) for the architecture diagram, screenshots, setup instructions, and repository navigation.
+
+## Data handling
+
+The supplied GTFS files are stored in `data/`. GTFS feeds can have optional fields and feed-specific differences; source headers and transformation assumptions should be reviewed when adapting the project to another feed. Confirm redistribution rights before sharing feed data.
+
+Never commit credentials, private keys, populated dbt profiles, or Airflow connection secrets.
